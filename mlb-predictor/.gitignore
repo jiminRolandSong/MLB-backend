@@ -1,7 +1,6 @@
 # Python virtual environments
 venv/
 .venv/
-../venv/
 env/
 ENV/
 
@@ -43,6 +42,9 @@ uvicorn_err.log
 .pybaseball/
 pybaseball/
 cache/
+
+# Docker local data
+postgres_data/
 
 # OS and editor files
 .DS_Store
