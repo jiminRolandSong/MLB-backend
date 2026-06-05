@@ -38,6 +38,19 @@ def list_players(db: Session = Depends(get_db)):
     ]
 
 
+@router.get("/ingest/task/{task_id}")
+def get_ingest_task(task_id: str):
+    from celery.result import AsyncResult
+    from app.core.celery_app import celery
+    result = AsyncResult(task_id, app=celery)
+    response = {"task_id": task_id, "status": result.status}
+    if result.successful():
+        response["result"] = result.result
+    elif result.failed():
+        response["error"] = str(result.result)
+    return response
+
+
 @router.get("/search")
 def search_player(last: str = Query(..., min_length=1), first: str = Query(default="")):
     from pybaseball import playerid_lookup
@@ -254,6 +267,18 @@ def ingest_player(body: IngestRequest, db: Session = Depends(get_db)):
         position=body.position,
         rows_inserted=rows,
     )
+
+
+@router.post("/ingest/async")
+def ingest_player_async(body: IngestRequest):
+    if body.position not in ("B", "P"):
+        raise HTTPException(status_code=422, detail="position must be 'B' or 'P'")
+
+    from app.tasks import ingest_player_task
+    task = ingest_player_task.delay(
+        body.mlbam_id, body.name, body.position, body.start_date, body.end_date
+    )
+    return {"task_id": task.id, "status": "queued"}
 
 
 @router.get("/{mlbam_id}/predict")

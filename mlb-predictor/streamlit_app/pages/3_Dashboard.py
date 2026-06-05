@@ -1,20 +1,11 @@
 import sys
 import os
-_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-if _root not in sys.path:
-    sys.path.insert(0, _root)
 
-import importlib.util as _ilu
-_api_path = os.path.join(_root, "streamlit_app", "utils", "api.py")
-_spec = _ilu.spec_from_file_location("_api", _api_path)
-_api = _ilu.module_from_spec(_spec)
-_spec.loader.exec_module(_api)
-get_matchup = _api.get_matchup
-search_player = _api.search_player
-list_players = _api.list_players
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 import requests
+from utils.api import get_matchup, search_player, list_players
 
 st.set_page_config(page_title="Dashboard", page_icon="⚾", layout="wide")
 st.title("Dashboard")

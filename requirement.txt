@@ -23,11 +23,13 @@ numpy==2.4.6
 packaging==26.2
 pandas==3.0.3
 pillow==12.2.0
+plotly==6.8.0
 psycopg2-binary==2.9.12
 pyarrow==24.0.0
 pybaseball==2.2.7
 pycparser==3.0
 pydantic==2.13.4
+pydantic-settings==2.14.1
 pydantic_core==2.46.4
 PyGithub==2.9.1
 PyJWT==2.13.0
@@ -40,6 +42,7 @@ scipy==1.17.1
 six==1.17.0
 soupsieve==2.8.4
 SQLAlchemy==2.0.50
+streamlit==1.58.0
 starlette==1.2.1
 tqdm==4.67.3
 typing-inspection==0.4.2
@@ -47,3 +50,6 @@ typing_extensions==4.15.0
 tzdata==2026.2
 urllib3==2.7.0
 uvicorn==0.48.0
+celery==5.4.0
+redis==5.2.1
+google-genai

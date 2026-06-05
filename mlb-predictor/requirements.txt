@@ -50,3 +50,6 @@ typing_extensions==4.15.0
 tzdata==2026.2
 urllib3==2.7.0
 uvicorn==0.48.0
+celery==5.4.0
+redis==5.2.1
+google-genai

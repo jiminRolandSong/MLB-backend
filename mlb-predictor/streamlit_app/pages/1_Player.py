@@ -1,28 +1,20 @@
-import importlib.util as _ilu
-import os
 import sys
+import os
 from datetime import date
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pandas as pd
 import plotly.express as px
 import requests
 import streamlit as st
-
-
-_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-if _root not in sys.path:
-    sys.path.insert(0, _root)
-
-_api_path = os.path.join(_root, "streamlit_app", "utils", "api.py")
-_spec = _ilu.spec_from_file_location("_api", _api_path)
-_api = _ilu.module_from_spec(_spec)
-_spec.loader.exec_module(_api)
-
-ingest_player = _api.ingest_player
-get_player_stats = _api.get_player_stats
-get_season_stats = _api.get_season_stats
-predict_player = _api.predict_player
-search_player = _api.search_player
+from utils.api import (
+    ingest_player,
+    get_player_stats,
+    get_season_stats,
+    predict_player,
+    search_player,
+)
 
 
 st.set_page_config(page_title="Player Analysis", page_icon="MLB", layout="wide")
